@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern Facial Detection Attendance System - Secure and efficient attendance management">
+    <title>FaceAttend - Facial Recognition Attendance System</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <!-- 3D Face Scanning Animation -->
+            <div class="face-scan-container">
+                <div class="face-scan-3d">
+                    <div class="face-outline">
+                        <!-- Face wireframe -->
+                        <div class="scan-line"></div>
+                        <div class="face-grid">
+                            <div class="grid-line horizontal" style="top: 20%"></div>
+                            <div class="grid-line horizontal" style="top: 40%"></div>
+                            <div class="grid-line horizontal" style="top: 60%"></div>
+                            <div class="grid-line horizontal" style="top: 80%"></div>
+                            <div class="grid-line vertical" style="left: 20%"></div>
+                            <div class="grid-line vertical" style="left: 40%"></div>
+                            <div class="grid-line vertical" style="left: 60%"></div>
+                            <div class="grid-line vertical" style="left: 80%"></div>
+                        </div>
+                        <!-- Corner markers -->
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-left"></div>
+                        <div class="corner bottom-right"></div>
+                        <!-- Detection points -->
+                        <div class="detection-point" style="top: 30%; left: 35%"></div>
+                        <div class="detection-point" style="top: 30%; left: 65%"></div>
+                        <div class="detection-point" style="top: 50%; left: 50%"></div>
+                        <div class="detection-point" style="top: 70%; left: 40%"></div>
+                        <div class="detection-point" style="top: 70%; left: 60%"></div>
+                    </div>
+                    <div class="scan-particles">
+                        <div class="particle" style="--delay: 0s; --x: 20%; --y: 30%"></div>
+                        <div class="particle" style="--delay: 0.5s; --x: 80%; --y: 40%"></div>
+                        <div class="particle" style="--delay: 1s; --x: 50%; --y: 70%"></div>
+                        <div class="particle" style="--delay: 1.5s; --x: 30%; --y: 60%"></div>
+                        <div class="particle" style="--delay: 2s; --x: 70%; --y: 50%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Content -->
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">FaceAttend</span>
+                </h1>
+                <p class="hero-subtitle">Next-Generation Facial Recognition Attendance System</p>
+                <p class="hero-description">Secure, Fast, and Intelligent attendance management powered by advanced AI technology</p>
+            </div>
+
+            <!-- Login Cards -->
+            <div class="login-cards">
+                <!-- Admin Login Card -->
+                <div class="login-card admin-card">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                            <path d="M12 14l-3 3m0 0l-3-3m3 3V8"></path>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Admin Portal</h2>
+                    <p class="card-description">Manage students, subjects, and track attendance records</p>
+                    <form class="login-form" id="adminLoginForm">
+                        <div class="form-group">
+                            <input type="text" id="adminUsername" class="form-input" placeholder=" " required>
+                            <label for="adminUsername" class="form-label">Admin ID</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="adminPassword" class="form-input" placeholder=" " required>
+                            <label for="adminPassword" class="form-label">Password</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span>Login to Admin</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </form>
+                    <div class="error-message" id="adminError"></div>
+                </div>
+
+                <!-- Student Login Card -->
+                <div class="login-card student-card">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Student Portal</h2>
+                    <p class="card-description">View your attendance percentage and records</p>
+                    <form class="login-form" id="studentLoginForm">
+                        <div class="form-group">
+                            <input type="text" id="studentRollNumber" class="form-input" placeholder=" " required>
+                            <label for="studentRollNumber" class="form-label">Roll Number</label>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">
+                            <span>View My Attendance</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </form>
+                    <div class="error-message" id="studentError"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animated Background -->
+        <div class="bg-animation">
+            <div class="gradient-blob blob-1"></div>
+            <div class="gradient-blob blob-2"></div>
+            <div class="gradient-blob blob-3"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose FaceAttend?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3>Secure & Private</h3>
+                    <p>Advanced encryption and local storage ensure your data remains secure</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                    </div>
+                    <h3>Real-Time Processing</h3>
+                    <p>Instant face recognition and attendance marking in milliseconds</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                            <path d="M8 21h8M12 17v4"></path>
+                        </svg>
+                    </div>
+                    <h3>Mobile Optimized</h3>
+                    <p>Seamless experience across all devices with responsive design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 FaceAttend. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>
